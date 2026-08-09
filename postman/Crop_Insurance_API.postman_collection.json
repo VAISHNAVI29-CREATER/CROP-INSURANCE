@@ -1,0 +1,302 @@
+{
+  "info": {
+    "name": "Agricultural Crop Insurance and Loss Assessment System",
+    "description": "Postman collection for backend CRUD + advanced API testing (Users, Policies, Loss Notifications, Survey Assignments, Claims).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ravi Kumar\",\n  \"phoneNumber\": \"9876543210\",\n  \"email\": \"ravi.kumar@example.com\",\n  \"passwordHash\": \"HashedPassword123!\",\n  \"role\": \"FARMER\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users", "host": ["{{baseUrl}}"], "path": ["api", "users"] }
+          }
+        },
+        {
+          "name": "Get User By Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/users/1", "host": ["{{baseUrl}}"], "path": ["api", "users", "1"] }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/users", "host": ["{{baseUrl}}"], "path": ["api", "users"] }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ravi Kumar Reddy\",\n  \"phoneNumber\": \"9876543210\",\n  \"email\": \"ravi.kumar@example.com\",\n  \"role\": \"FARMER\",\n  \"isActive\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/1", "host": ["{{baseUrl}}"], "path": ["api", "users", "1"] }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/users/1", "host": ["{{baseUrl}}"], "path": ["api", "users", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Policies",
+      "item": [
+        {
+          "name": "Enroll Policy",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"farmerId\": 1,\n  \"cropName\": \"Wheat\",\n  \"season\": \"RABI\",\n  \"sownAreaHa\": 2.5,\n  \"bankAccountNo\": \"123456789012\",\n  \"sumInsured\": 50000,\n  \"premiumFarmer\": 1000,\n  \"premiumState\": 2000,\n  \"premiumCentre\": 2000\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/policies/enroll", "host": ["{{baseUrl}}"], "path": ["api", "policies", "enroll"] }
+          }
+        },
+        {
+          "name": "Get Policy By Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/policies/1", "host": ["{{baseUrl}}"], "path": ["api", "policies", "1"] }
+          }
+        },
+        {
+          "name": "Get Policies By Farmer Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/policies/farmer/1", "host": ["{{baseUrl}}"], "path": ["api", "policies", "farmer", "1"] }
+          }
+        },
+        {
+          "name": "Get All Policies",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/policies", "host": ["{{baseUrl}}"], "path": ["api", "policies"] }
+          }
+        },
+        {
+          "name": "Update Policy",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cropName\": \"Wheat\",\n  \"season\": \"RABI\",\n  \"sownAreaHa\": 3.0,\n  \"bankAccountNo\": \"123456789012\",\n  \"sumInsured\": 60000,\n  \"premiumFarmer\": 1200,\n  \"premiumState\": 2400,\n  \"premiumCentre\": 2400,\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/policies/1", "host": ["{{baseUrl}}"], "path": ["api", "policies", "1"] }
+          }
+        },
+        {
+          "name": "Delete Policy",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/policies/1", "host": ["{{baseUrl}}"], "path": ["api", "policies", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Loss Notifications",
+      "item": [
+        {
+          "name": "File Loss Notification",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"policyId\": 1,\n  \"lossType\": \"FLOOD\",\n  \"affectedAreaHa\": 1.5,\n  \"lossPercentageEstimate\": 40,\n  \"geoLat\": 11.0168,\n  \"geoLng\": 76.9558,\n  \"photoUrls\": \"[\\\"https://example.com/photo1.jpg\\\"]\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/loss-notifications", "host": ["{{baseUrl}}"], "path": ["api", "loss-notifications"] }
+          }
+        },
+        {
+          "name": "Get Notification By Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/loss-notifications/1", "host": ["{{baseUrl}}"], "path": ["api", "loss-notifications", "1"] }
+          }
+        },
+        {
+          "name": "Get Notifications By Policy Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/loss-notifications/policy/1", "host": ["{{baseUrl}}"], "path": ["api", "loss-notifications", "policy", "1"] }
+          }
+        },
+        {
+          "name": "Get All Notifications",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/loss-notifications", "host": ["{{baseUrl}}"], "path": ["api", "loss-notifications"] }
+          }
+        },
+        {
+          "name": "Update Notification",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lossType\": \"FLOOD\",\n  \"affectedAreaHa\": 1.5,\n  \"lossPercentageEstimate\": 45,\n  \"geoLat\": 11.0168,\n  \"geoLng\": 76.9558,\n  \"photoUrls\": \"[\\\"https://example.com/photo1.jpg\\\"]\",\n  \"status\": \"SURVEYOR_ASSIGNED\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/loss-notifications/1", "host": ["{{baseUrl}}"], "path": ["api", "loss-notifications", "1"] }
+          }
+        },
+        {
+          "name": "Delete Notification",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/loss-notifications/1", "host": ["{{baseUrl}}"], "path": ["api", "loss-notifications", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Survey Assignments",
+      "item": [
+        {
+          "name": "Assign Survey",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notificationId\": 1,\n  \"surveyorId\": 2\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/survey-assignments", "host": ["{{baseUrl}}"], "path": ["api", "survey-assignments"] }
+          }
+        },
+        {
+          "name": "Get Assignment By Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/survey-assignments/1", "host": ["{{baseUrl}}"], "path": ["api", "survey-assignments", "1"] }
+          }
+        },
+        {
+          "name": "Get Assignments By Notification Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/survey-assignments/notification/1", "host": ["{{baseUrl}}"], "path": ["api", "survey-assignments", "notification", "1"] }
+          }
+        },
+        {
+          "name": "Get All Assignments",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/survey-assignments", "host": ["{{baseUrl}}"], "path": ["api", "survey-assignments"] }
+          }
+        },
+        {
+          "name": "Submit Survey",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"yieldAssessedKgHa\": 1800,\n  \"lossAssessedPercentage\": 42,\n  \"surveyPhotos\": \"[\\\"https://example.com/survey1.jpg\\\"]\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/survey-assignments/1/submit", "host": ["{{baseUrl}}"], "path": ["api", "survey-assignments", "1", "submit"] }
+          }
+        },
+        {
+          "name": "Delete Assignment",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/survey-assignments/1", "host": ["{{baseUrl}}"], "path": ["api", "survey-assignments", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Claims",
+      "item": [
+        {
+          "name": "Initiate Claim",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"policyId\": 1,\n  \"surveyId\": 1,\n  \"claimedAmount\": 21000\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/claims/initiate", "host": ["{{baseUrl}}"], "path": ["api", "claims", "initiate"] }
+          }
+        },
+        {
+          "name": "Get Claim By Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/claims/1", "host": ["{{baseUrl}}"], "path": ["api", "claims", "1"] }
+          }
+        },
+        {
+          "name": "Get Claims By Policy Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/claims/policy/1", "host": ["{{baseUrl}}"], "path": ["api", "claims", "policy", "1"] }
+          }
+        },
+        {
+          "name": "Get All Claims",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/claims", "host": ["{{baseUrl}}"], "path": ["api", "claims"] }
+          }
+        },
+        {
+          "name": "Approve Claim",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approvedAmount\": 20000\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/claims/1/approve", "host": ["{{baseUrl}}"], "path": ["api", "claims", "1", "approve"] }
+          }
+        },
+        {
+          "name": "Disburse Claim",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dbtUtr\": \"UTR20260730001\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/claims/1/disburse", "host": ["{{baseUrl}}"], "path": ["api", "claims", "1", "disburse"] }
+          }
+        },
+        {
+          "name": "Delete Claim",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/claims/1", "host": ["{{baseUrl}}"], "path": ["api", "claims", "1"] }
+          }
+        }
+      ]
+    }
+  ]
+}
