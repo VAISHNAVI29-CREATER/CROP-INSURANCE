@@ -6,7 +6,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
+import org.springframework.security.access.AccessDeniedException;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -69,7 +69,11 @@ public class GlobalExceptionHandler {
         body.put("fieldErrors", errors);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
     }
-
+@ExceptionHandler(AccessDeniedException.class)
+public ResponseEntity<Object> handleAccessDenied(AccessDeniedException ex) {
+    return ResponseEntity.status(HttpStatus.FORBIDDEN)
+            .body(buildBody(HttpStatus.FORBIDDEN, "Access Denied"));
+}
     // Catch-all fallback - never leak internal details to the client
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> handleGeneral(Exception ex) {

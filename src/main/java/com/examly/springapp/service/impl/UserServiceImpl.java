@@ -1,24 +1,29 @@
 package com.examly.springapp.service.impl;
 
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
 import com.examly.springapp.entity.User;
 import com.examly.springapp.exception.DuplicateClaimException;
 import com.examly.springapp.exception.ResourceNotFoundException;
 import com.examly.springapp.repository.UserRepository;
 import com.examly.springapp.service.UserService;
 import com.examly.springapp.service.ValidationUtil;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class UserServiceImpl implements UserService {
 
-    @Autowired
-    private UserRepository userRepository;
+   @Autowired
+private UserRepository userRepository;
 
-    @Autowired
-    private ValidationUtil validationUtil;
+@Autowired
+private ValidationUtil validationUtil;
+
+@Autowired
+private PasswordEncoder passwordEncoder;
 
     @Override
     public User createUser(User user) {
@@ -30,10 +35,14 @@ public class UserServiceImpl implements UserService {
         }
 
         if (user.getIsActive() == null) {
-            user.setIsActive(true);
-        }
+    user.setIsActive(true);
+}
 
-        return userRepository.save(user);
+if (user.getPasswordHash() != null && !user.getPasswordHash().isBlank()) {
+    user.setPasswordHash(passwordEncoder.encode(user.getPasswordHash()));
+}
+
+return userRepository.save(user);
     }
 
     @Override
