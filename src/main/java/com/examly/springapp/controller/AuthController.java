@@ -57,12 +57,12 @@ public class AuthController {
 
         String token = jwtService.generateToken(userDetails);
 
-        AuthResponse response = new AuthResponse(
-                token,
-                user.getEmail(),
-                user.getRole().name()
-        );
-
+      AuthResponse response = new AuthResponse(
+        token,
+        user.getEmail(),
+        user.getRole().name(),
+        user.getId()
+);
         return ResponseEntity.ok(response);
     }
 }
